@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culto de Jovens ✨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Seção principal -->
+    <section class="hero">
+        <div class="overlay">
+            <h1>🙌 Culto de Jovens 🙌</h1>
+            <p>
+                Você é nosso convidado especial para um momento de fé, adoração e comunhão com Deus.  
+                Venha participar do nosso <strong>primeiro culto de jovens do ano!</strong>
+            </p>
+
+            <div class="info">
+                <p><strong>📅 Data:</strong> 21/01/2026 (Quarta-feira)</p>
+                <p><strong>🕒 Horário:</strong> 19h00</p>
+                <p><strong>📍 Local:</strong> IPAD Águas Compridas</p>
+            </div>
+
+            <button onclick="confirmarPresenca()">✅ Confirmar Presença</button>
+            <div id="versiculo" class="versiculo"></div>
+        </div>
+    </section>
+
+    <!-- Seção com imagens -->
+    <section class="imagens">
+        <h2>✨ Te esperamos ✨</h2>
+        <p class="descricao">RETROSPECTIVA</p>
+
+        <img src="{{ url_for('static', filename='imagens1.jpg') }}" alt="Imagem 1">
+        <img src="{{ url_for('static', filename='imagens2.jpg') }}" alt="Imagem 2">
+        <img src="{{ url_for('static', filename='imagens3.jpg') }}" alt="Imagem 3">
+        <img src="{{ url_for('static', filename='imagens4.jpg') }}" alt="Imagem 4">
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>🙏 Esperamos por você! Traga sua família e amigos 💛</p>
+        <p class="creditos">IPAD Águas Compridas — Culto de Jovens 2026</p>
+    </footer>
+
+    <script>
+        function confirmarPresenca() {
+            const versiculos = [
+                "📖 Salmos 37:5 — Entregue o seu caminho ao Senhor; confie nele, e ele agirá.",
+                "📖 Filipenses 4:13 — Tudo posso naquele que me fortalece.",
+                "📖 Isaías 41:10 — Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.",
+                "📖 Jeremias 29:11 — Eu é que sei os planos que tenho para vocês, diz o Senhor: planos de paz e não de mal.",
+                "📖 Salmos 23:1 — O Senhor é o meu pastor; nada me faltará.",
+                "📖 Romanos 8:28 — Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus.",
+                "📖 Provérbios 3:5 — Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento."
+            ];
+
+            const escolhido = versiculos[Math.floor(Math.random() * versiculos.length)];
+            const div = document.getElementById("versiculo");
+            div.innerHTML = `<p class="texto-versiculo">${escolhido}</p>`;
+            div.classList.add("mostrar");
+        }
+    </script>
+
+</body>
+</html>
